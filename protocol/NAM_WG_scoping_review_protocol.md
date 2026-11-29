@@ -89,12 +89,6 @@ Three concept blocks combined with AND:
 #4 = #1 AND #2 AND #3 AND ("2010/01/01"[dp] : "3000"[dp]) AND English[la]
 ```
 
-Notes:
-
-- Confirm each MeSH heading exists and check its entry date in the MeSH browser. "Microphysiological Systems" is newer than the others, so its free-text synonyms are what catch older records.
-- `"Models, Biological"[MeSH]` is broad and may inflate hits. Test the search with and without it.
-- Translate the strategy for Embase (Emtree, `/exp`, `:ti,ab,kw`) and Scopus (`TITLE-ABS-KEY`), and save each version verbatim in `search/strings/`.
-
 ### 5.2 Testing against the seed set
 
 - The strategy is tuned until it retrieves **≥ 90%** of the seed set (Appendix A: the 14 hybrid in vitro + model studies already in the log, plus about 10 further known-relevant studies the WG nominates).
@@ -102,6 +96,7 @@ Notes:
 
 ### 5.3 Execution
 
+- Translate the final PubMed strategy for Embase (Emtree, `/exp`, `:ti,ab,kw`) and Scopus (`TITLE-ABS-KEY`), and save each version verbatim in `search/strings/`.
 - Run all databases within one week. Record the date, interface, string version and hit count per database in `search/search_log.csv`, and save the raw exports (RIS) in `search/exports/YYYY-MM-DD_<database>.ris`.
 - Re-run the search before submission for an update. Screen new records the same way and report them as a separate PRISMA box.
 
