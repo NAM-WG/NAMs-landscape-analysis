@@ -1,0 +1,45 @@
+PubMed strategy as in protocol v0.1 Appendix A.3, run 2026-11-30.
+
+#1 Platform
+("Organoids"[MeSH] OR organoid*[tiab] OR "Lab-On-A-Chip Devices"[MeSH] OR "Microphysiological Systems"[MeSH]
+ OR "organ-on-a-chip"[tiab] OR "organ on chip"[tiab] OR "organs-on-chips"[tiab] OR "organ-chip*"[tiab]
+ OR microphysiolog*[tiab] OR "tissue chip*"[tiab] OR "Spheroids, Cellular"[MeSH] OR spheroid*[tiab]
+ OR "3D culture*"[tiab] OR "three-dimensional culture*"[tiab] OR "iPSC-derived"[tiab]
+ OR "new approach methodolog*"[tiab]
+ OR "air-liquid interface"[tiab] OR "air liquid interface"[tiab] OR organotypic[tiab]
+ OR microtissue*[tiab] OR "micro-tissue*"[tiab] OR bioprint*[tiab] OR "precision-cut"[tiab]
+ OR "perfusion culture*"[tiab] OR "perfused culture*"[tiab] OR "perfused tissue*"[tiab]
+ OR (("Coculture Techniques"[MeSH] OR co-culture*[tiab] OR coculture*[tiab])
+ AND (3D[tiab] OR "three-dimensional"[tiab] OR microfluidic*[tiab] OR perfus*[tiab] OR scaffold*[tiab]
+ OR hydrogel*[tiab] OR "air-liquid interface"[tiab] OR organotypic[tiab] OR "tissue engineer*"[tiab])))
+ 
+#2 Quantitative model
+("physiologically based"[tiab] OR PBPK[tiab] OR "quantitative systems pharmacology"[tiab]
+ OR "quantitative systems toxicology"[tiab] OR "Models, Biological"[MeSH:NoExp] OR "pharmacokinetic-pharmacodynamic"[tiab]
+ OR "PK/PD"[tiab] OR PKPD[tiab] OR "in vitro-in vivo extrapolation"[tiab] OR "in vitro to in vivo"[tiab] OR IVIVE[tiab]
+ OR "mechanistic model*"[tiab] OR "mathematical model*"[tiab] OR "computational model*"[tiab]
+ OR "Machine Learning"[MeSH] OR "machine learning"[tiab] OR "digital twin*"[tiab]
+ OR "in silico"[tiab] OR "Computer Simulation"[MeSH:NoExp] OR "mechanistic model"[tiab:~3])
+ 
+#3 Drug context
+(drug*[tiab] OR pharmac*[tiab] OR toxicit*[tiab] OR dose[tiab] OR dosing[tiab] OR clearance[tiab]
+ OR efficacy[tiab] OR "Pharmacokinetics"[MeSH] OR "Drug Evaluation, Preclinical"[MeSH])
+ 
+ 
+#4 Context exclusion (removed with NOT)
+(("Pesticides"[MeSH] OR pesticide*[tiab] OR insecticide*[tiab] OR herbicide*[tiab] OR fungicide*[tiab]
+ OR "Environmental Pollutants"[MeSH] OR "environmental pollutant*"[tiab] OR "environmental chemical*"[tiab]
+ OR "Water Pollutants, Chemical"[MeSH] OR "Air Pollutants"[MeSH] OR "air pollut*"[tiab]
+ OR "Ecotoxicology"[MeSH] OR ecotoxicolog*[tiab] OR "next generation risk assessment"[tiab] OR NGRA[tiab]
+ OR "Cosmetics"[MeSH] OR "cosmetic ingredient*"[tiab] OR "Food Additives"[MeSH] OR "food additive*"[tiab]
+ OR "food safety"[tiab] OR "Endocrine Disruptors"[MeSH] OR "endocrine disrupt*"[tiab]
+ OR PFAS[tiab] OR "per- and polyfluoroalkyl"[tiab] OR phthalate*[tiab] OR bisphenol*[tiab]
+ OR "industrial chemical*"[tiab] OR "Hazardous Substances"[MeSH] OR "Occupational Exposure"[MeSH])
+ NOT ("Pharmaceutical Preparations"[MeSH] OR "Drug Evaluation, Preclinical"[MeSH] OR "Drug Development"[MeSH]
+ OR "Drug Discovery"[MeSH] OR "Pharmacokinetics"[MeSH] OR "drug development"[tiab] OR "drug discovery"[tiab]
+ OR "clinical trial*"[tiab] OR "drug candidate*"[tiab] OR pharmacokinetic*[tiab]))
+ 
+#5 = (#1 AND #2 AND #3) NOT #4 AND ("2010/01/01"[dp] : "3000"[dp]) AND English[la]
+
+--- Single-line query as run (paste into PubMed search box) ---
+(("Organoids"[MeSH] OR organoid*[tiab] OR "Lab-On-A-Chip Devices"[MeSH] OR "Microphysiological Systems"[MeSH] OR "organ-on-a-chip"[tiab] OR "organ on chip"[tiab] OR "organs-on-chips"[tiab] OR "organ-chip*"[tiab] OR microphysiolog*[tiab] OR "tissue chip*"[tiab] OR "Spheroids, Cellular"[MeSH] OR spheroid*[tiab] OR "3D culture*"[tiab] OR "three-dimensional culture*"[tiab] OR "iPSC-derived"[tiab] OR "new approach methodolog*"[tiab] OR "air-liquid interface"[tiab] OR "air liquid interface"[tiab] OR organotypic[tiab] OR microtissue*[tiab] OR "micro-tissue*"[tiab] OR bioprint*[tiab] OR "precision-cut"[tiab] OR "perfusion culture*"[tiab] OR "perfused culture*"[tiab] OR "perfused tissue*"[tiab] OR (("Coculture Techniques"[MeSH] OR co-culture*[tiab] OR coculture*[tiab]) AND (3D[tiab] OR "three-dimensional"[tiab] OR microfluidic*[tiab] OR perfus*[tiab] OR scaffold*[tiab] OR hydrogel*[tiab] OR "air-liquid interface"[tiab] OR organotypic[tiab] OR "tissue engineer*"[tiab])))) AND (("physiologically based"[tiab] OR PBPK[tiab] OR "quantitative systems pharmacology"[tiab] OR "quantitative systems toxicology"[tiab] OR "Models, Biological"[MeSH:NoExp] OR "pharmacokinetic-pharmacodynamic"[tiab] OR "PK/PD"[tiab] OR PKPD[tiab] OR "in vitro-in vivo extrapolation"[tiab] OR "in vitro to in vivo"[tiab] OR IVIVE[tiab] OR "mechanistic model*"[tiab] OR "mathematical model*"[tiab] OR "computational model*"[tiab] OR "Machine Learning"[MeSH] OR "machine learning"[tiab] OR "digital twin*"[tiab] OR "in silico"[tiab] OR "Computer Simulation"[MeSH:NoExp] OR "mechanistic model"[tiab:~3])) AND ((drug*[tiab] OR pharmac*[tiab] OR toxicit*[tiab] OR dose[tiab] OR dosing[tiab] OR clearance[tiab] OR efficacy[tiab] OR "Pharmacokinetics"[MeSH] OR "Drug Evaluation, Preclinical"[MeSH])) NOT ((("Pesticides"[MeSH] OR pesticide*[tiab] OR insecticide*[tiab] OR herbicide*[tiab] OR fungicide*[tiab] OR "Environmental Pollutants"[MeSH] OR "environmental pollutant*"[tiab] OR "environmental chemical*"[tiab] OR "Water Pollutants, Chemical"[MeSH] OR "Air Pollutants"[MeSH] OR "air pollut*"[tiab] OR "Ecotoxicology"[MeSH] OR ecotoxicolog*[tiab] OR "next generation risk assessment"[tiab] OR NGRA[tiab] OR "Cosmetics"[MeSH] OR "cosmetic ingredient*"[tiab] OR "Food Additives"[MeSH] OR "food additive*"[tiab] OR "food safety"[tiab] OR "Endocrine Disruptors"[MeSH] OR "endocrine disrupt*"[tiab] OR PFAS[tiab] OR "per- and polyfluoroalkyl"[tiab] OR phthalate*[tiab] OR bisphenol*[tiab] OR "industrial chemical*"[tiab] OR "Hazardous Substances"[MeSH] OR "Occupational Exposure"[MeSH]) NOT ("Pharmaceutical Preparations"[MeSH] OR "Drug Evaluation, Preclinical"[MeSH] OR "Drug Development"[MeSH] OR "Drug Discovery"[MeSH] OR "Pharmacokinetics"[MeSH] OR "drug development"[tiab] OR "drug discovery"[tiab] OR "clinical trial*"[tiab] OR "drug candidate*"[tiab] OR pharmacokinetic*[tiab]))) AND ("2010/01/01"[dp] : "3000"[dp]) AND English[la]

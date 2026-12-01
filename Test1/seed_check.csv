@@ -1,0 +1,14 @@
+record_id,pmid,retrieved,note
+NAMWG-0009,43042768,Y,PMID resolved from DOI 10.1111/cts.70774
+NAMWG-0010,34462909,Y,
+NAMWG-0012,30869201,Y,
+NAMWG-0013,31988459,Y,
+NAMWG-0014,40829518,Y,
+NAMWG-0015,27760784,Y,
+NAMWG-0017,41368576,Y,
+NAMWG-0018,37765243,Y,
+NAMWG-0019,34151400,Y,
+NAMWG-0020,37013646,Y,
+NAMWG-0021,33287759,Y,
+NAMWG-0022,34992705,Y,
+NAMWG-0023,33385970,N,"Missed: its only block #2 match was ""Models, Biological""[MeSH] exploding to Disease Models, Animal. Abstract says ""computational studies"", not a block #2 model term. Mouse xenograft study - eligibility under E8 should be reviewed."
