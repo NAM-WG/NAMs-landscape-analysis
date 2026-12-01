@@ -6,8 +6,8 @@ Run 2026-11-30, PubMed via NCBI E-utilities. The query is Appendix A.3 of `proto
 | File | Rows | What it is |
 |---|---|---|
 | `1_include.csv` | 1,490 | Passed title/abstract screening - go to full text |
-| `2_excluded.csv` | 1,613 | Excluded, one reason each in `exclusion_reason` |
-| `3_human_review.csv` | 15 | **Needs your decision.** Context cannot be settled from the abstract |
+| `2_excluded.csv` | 1,628 | Excluded, one reason each in `exclusion_reason` |
+| `3_human_review.csv` | 0 | Empty - all records resolved. Header kept for future rounds |
 | `4_final.csv` | 1,490 | Working set, with columns L-AA provisionally charted from abstracts |
 | `search_string.txt` | - | The query, by block and as a single line |
 | `search_log.csv` | - | Search-log row in the protocol's format (item 28) |
@@ -15,7 +15,7 @@ Run 2026-11-30, PubMed via NCBI E-utilities. The query is Appendix A.3 of `proto
 
 1 + 2 + 3 = 3,118. All four CSVs share the 32 columns of `ref-log-template/landscape_literature_template.csv`.
 
-**Start with `3_human_review.csv`** - 15 rows, the only ones needing a judgement call before charting proceeds.
+No records are awaiting a judgement call. The 15 that were held for human review were excluded by the WG as E5.
 
 ## Where each criterion is applied
 **In the search string:** E3 (not English) and E4 (pre-2010) via limits; E5 (non-pharmaceutical context) via the #4 NOT block; item 20's Population via block #1, which covers the full list of complex in vitro systems including air-liquid interface, organotypic, microtissue, bioprinted, precision-cut, perfused culture and co-culture in a complex context.
@@ -30,6 +30,7 @@ Block #2 suppresses MeSH explosion on its two generic headings. `"Models, Biolog
 | E6 | Not a human-relevant complex in vitro system: 156 with no platform term, 131 indexed with animal MeSH and no `Humans` MeSH | 287 |
 | E9 | ML/AI or QSAR terms with no mechanistic model term | 222 |
 | E2 | Preprint publication type | 33 |
+| E5 | Non-pharmaceutical context. Flagged where environmental/NGRA and pharmaceutical terms both appear; decided by the WG, not by the search | 15 |
 
 Applied in the order E1 - E2 - E6 - E9, so each row carries exactly one.
 
@@ -65,7 +66,6 @@ Filled from titles, abstracts and MeSH for all 1,490 rows, using the Appendix D 
 
 ## What still needs people
 - **Confirm the title/abstract screen** per items 29 and 33: two independent reviewers, Cohen's kappa calibration, third reviewer resolving conflicts. `auto_flag` records the basis for every decision so they can be audited.
-- **Resolve the 15** in `3_human_review.csv`.
 - **Full-text screening** of `4_final.csv` for E7 and E8, starting with the 894 MeSH-only rows.
 - **Review NAMWG-0023** (PMID 33385970). No longer retrieved: its only block #2 match was the animal-model explosion. It is a mouse xenograft ADC study, so whether it belongs in the seed set is worth revisiting. The reason is recorded in `search_log.csv` as item 22 requires.
 - Charting: `verified_by` and the full-text-only fields are blank.
