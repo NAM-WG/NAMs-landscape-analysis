@@ -3,13 +3,9 @@
 Working repository for the NAM-WG scoping review
 **"Quantitative Pharmacology as the Translation Layer for Complex In Vitro NAMs"**.
 
-The review asks a narrow question of a wide literature: *when a complex in vitro system -
+This NAMs literature review aims to evaluate: *when a complex in vitro system -
 an organoid, spheroid, MPS or organ-on-chip - is paired with a quantitative model, what
-does that pairing let you decide that the system alone would not?* A paper is in scope when
-it has (a) a human or human-relevant complex in vitro system, (b) a mathematical or
-computational model built on data from that system, and (c) a result that reaches beyond
-the culture - either a human or in vivo quantity (clearance, plasma profile, tissue
-exposure, clinical outcome) or an animal experiment displaced.
+does that pairing let you decide that the system alone would not?* A literature is in scope when it has (a) a human-relevant complex in vitro system, (b) a mathematical or computational model built on data from that system, and (c) a result that reaches beyond system only, i.e., either a human or in vivo parameter of interest (clearance, plasma profile, tissue exposure, clinical/experimental outcome) or an in vivo experiment reduced, replaced or refined (3Rs).
 
 ## Layout
 
