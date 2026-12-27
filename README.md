@@ -11,15 +11,15 @@ does that pairing let you decide that the system alone would not?* A literature 
 
 | Path | What is in it |
 |---|---|
-| `1_protocol/` | The protocol. `NAM_WG_scoping_review_OSF_draft2.docx` is current; draft1 is kept for history. Item 20 is PCC eligibility, Appendix A.3 the search string, Appendix C the exclusion reasons, Appendix D the charting vocabularies |
-| `2_ref-log/` | Every retrieved record and the decision made about it, stage by stage. Start at `2_ref-log/README.md` |
+| `1_protocol/` | The protocol. `NAM_WG_scoping_review_OSF_draft2.docx` is current; draft1 is kept for history. exclusion reasons, Appendix D the charting vocabularies |
+| `2_ref-log/` | Every retrieved literature search record and the decision made about its inclusion stage by stage. |
 | `2_ref-log/4_review.csv` | The working review table: 1,490 records, full-text screen and charting |
-| `2_ref-log/5_final_included.csv` | The 141 included studies - the evidence set for synthesis |
+| `2_ref-log/5_final_included.csv` | The 141 included literature papers- the evidence set for synthesis |
 | `2_ref-log/fulltext/` | PDFs for paywalled papers, and `fulltextneeded.txt`, the standing request list |
 | `2_ref-log/scripts/` | Retrieval, charting and screening scripts |
 | `skills/nam-landscape-review/` | The agent skill that screens and charts rows into `4_review.csv` in the WG's style |
 
-## How the review runs
+## How the semi-automated literature review runs
 
 **1. Search.** PubMed/MEDLINE via NCBI E-utilities, 2026-11-30, using Appendix A.3 of the
 protocol. 3,034 records after the version limit. Recall checked against 13 seed studies:
