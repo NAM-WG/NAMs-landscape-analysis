@@ -1,4 +1,4 @@
----
+﻿---
 name: nam-landscape-review
 description: Screen and chart papers for the NAM-WG scoping review (complex in vitro + quantitative model) following the WG's reviewed examples, writing AI-drafted rows into the review table for a WG member to verify.
 ---
@@ -9,19 +9,19 @@ Use this when someone asks to review, screen or chart papers for the NAM-WG scop
 
 ## Repository
 
-The review lives in the GitHub repository `NAM-WG/NAMs-landscape-analysis` (https://github.com/NAM-WG/NAMs-landscape-analysis). The user's **local clone is the current version**: it can be ahead of GitHub, so work from the local clone, not from GitHub. Don't assume where the clone sits on the user's computer. Find it among the connected folders, and if it isn't connected, ask the user to connect their local `NAMs-landscape-analysis` folder. All paths below are relative to the repository root, and the folder names carry numeric prefixes that the user changes as the repository is reorganised, so **list the top-level folders before using any path** and match by the part after the prefix. As of 13 December 2026 they are `1_protocol/`, `2_ref-log/` and `skills/`, with the former `ref-log-template`, `ref-log-1` and `fulltext` folders merged into `2_ref-log/`. If the user is working in a different reference-log folder, use that one in its place.
+The review lives in the GitHub repository `NAM-WG/NAMs-landscape-analysis` (https://github.com/NAM-WG/NAMs-landscape-analysis). The user's **local clone is the current version**: it can be ahead of GitHub, so work from the local clone, not from GitHub. Don't assume where the clone sits on the user's computer. Find it among the connected folders, and if it isn't connected, ask the user to connect their local `NAMs-landscape-analysis` folder. All paths below are relative to the repository root, and the folder names carry numeric prefixes that the user changes as the repository is reorganised, so **list the top-level folders before using any path** and match by the part after the prefix. As of 29 December 2026 they are `Old_protocol/`, `1_ref-log/`, `2_ref-selected/` and `skills/`: the search and screening record stays in `1_ref-log/`, while the review table and the included set live in `2_ref-selected/`. If the user is working in a different reference-log folder, use that one in its place.
 
 Key files:
-- `2_ref-log/4_review.csv`: the working review table, 15 columns. `verified_by` says who stands behind the row: a WG member's name means a person verified it, `Claude skill` means this skill drafted it and nobody has checked it yet, blank means it has not been screened at full text.
-- `2_ref-log/landscape_data_dictionary.csv`: field definitions and allowed values. Re-read it each run, because it changes.
-- `1_protocol/NAM_WG_scoping_review_OSF_draft2.docx`: the current protocol. Item 20 is PCC eligibility, Appendix C the exclusion reasons, Appendix D the charting dictionary, Appendix E this skill's procedure. Draft 1 is kept for history.
-- `2_ref-log/fulltext/`: PDFs the reviewer drops in for paywalled papers, named `<PMID>.pdf`.
-- `2_ref-log/5_final_included.csv`: the Include rows of the review table, copied verbatim. It is **derived**: regenerate it from `4_review.csv` at the end of any run that changes a decision, and never edit it by hand.
-- `2_ref-log/README.md`: the record of both screening stages and the current counts. Update its numbers when a run changes them.
+- `2_ref-selected/4_review.csv`: the working review table, 15 columns. `verified_by` says who stands behind the row: a WG member's name means a person verified it, `Claude skill` means this skill drafted it and nobody has checked it yet, blank means it has not been screened at full text.
+- `1_ref-log/landscape_data_dictionary.csv`: field definitions and allowed values. Re-read it each run, because it changes.
+- `Old_protocol/NAM_WG_scoping_review_OSF_draft2.docx`: the current protocol. Item 20 is PCC eligibility, Appendix C the exclusion reasons, Appendix D the charting dictionary, Appendix E this skill's procedure. Draft 1 is kept for history.
+- `1_ref-log/fulltext/`: PDFs the reviewer drops in for paywalled papers, named `<PMID>.pdf`.
+- `2_ref-selected/5_final_included.csv`: the Include rows of the review table, copied verbatim. It is **derived**: regenerate it from `4_review.csv` at the end of any run that changes a decision, and never edit it by hand.
+- `README.md`: the record of both screening stages and the current counts. Update its numbers when a run changes them.
 
 ## What this skill produces
 
-The skill writes its screened values **straight into `2_ref-log/4_review.csv`**, in the row for each paper, and a WG member then verifies them there (protocol draft 2, item 29 and Appendix E).
+The skill writes its screened values **straight into `2_ref-selected/4_review.csv`**, in the row for each paper, and a WG member then verifies them there (protocol draft 2, item 29 and Appendix E).
 
 For every row screened:
 - Fill `screening_decision`, `exclusion_reason`, `development_stage`, `drug_modality`, `nam_category`, `nam_sub_category`, `organ_system`, `cou`, `therapeutic_area` and `three_rs_impact` per the conventions below. Every field gets a value on an Include.
@@ -39,8 +39,8 @@ Unless the user names specific papers, take the next rows of 4_review.csv in fil
 
 ## Getting the text (in this order)
 
-1. **PMC open access.** NCBI E-utilities is reachable from the cloud shell. Use efetch `db=pubmed` to get the abstract, MeSH, publication types and PMC id. If there is a PMC id, use efetch `db=pmc` and read the `<body>` paragraphs. `2_ref-log/scripts/fetch_pm.py`, `parse_pm.py` and `fetch_pmc.py` show the pattern. Batch IDs, and sleep 0.4 s between calls. Expect roughly half of recent records to have no open full text.
-2. **PDF in `2_ref-log/fulltext/`.** List that folder at the start of every run and use any `<PMID>.pdf` that matches a row in the batch. Read it with the pdf-reading skill. The folder also holds `fulltextneeded.txt`, the standing request list described below.
+1. **PMC open access.** NCBI E-utilities is reachable from the cloud shell. Use efetch `db=pubmed` to get the abstract, MeSH, publication types and PMC id. If there is a PMC id, use efetch `db=pmc` and read the `<body>` paragraphs. `1_ref-log/scripts/fetch_pm.py`, `parse_pm.py` and `fetch_pmc.py` show the pattern. Batch IDs, and sleep 0.4 s between calls. Expect roughly half of recent records to have no open full text.
+2. **PDF in `1_ref-log/fulltext/`.** List that folder at the start of every run and use any `<PMID>.pdf` that matches a row in the batch. Read it with the pdf-reading skill. The folder also holds `fulltextneeded.txt`, the standing request list described below.
 3. **Abstract only.** Roughly half of recent records have no open full text and no PDF. **Decide them from the abstract.** If the abstract settles inclusion or exclusion, write the decision; don't hold the row back, mark it Unclear, or wait for a PDF. Set `full_text_reviewed` = `N` and say in the report which rows were abstract-only.
 
    The abstract usually is enough to decide when:
@@ -54,9 +54,9 @@ Unless the user names specific papers, take the next rows of 4_review.csv in fil
 
 Always look at the Methods section for the model, and at the cell sources for the species. Abstracts often don't name the model or admit that the cells are rodent, and both decide inclusion. A fast way through a full text is to pull the sentences that match model and species terms rather than reading every paragraph.
 
-## Asking for full text: `2_ref-log/fulltext/fulltextneeded.txt`
+## Asking for full text: `1_ref-log/fulltext/fulltextneeded.txt`
 
-A record with no PMC full text and no PDF is still decided from its abstract, but some of those decisions rest on less than others. Those go on a standing request list at `2_ref-log/fulltext/fulltextneeded.txt`, which the WG works through by dropping PDFs into the same folder.
+A record with no PMC full text and no PDF is still decided from its abstract, but some of those decisions rest on less than others. Those go on a standing request list at `1_ref-log/fulltext/fulltextneeded.txt`, which the WG works through by dropping PDFs into the same folder.
 
 **Append to this file at the end of every batch. Never regenerate it** - earlier entries belong to rows the WG may still be sourcing. Keep entries in the order they were added, and correct the count in the header when you add some.
 
@@ -242,8 +242,8 @@ When a new paper resembles one of these, follow the example.
 
 ## Delivering a batch
 
-1. Write the values into `2_ref-log/4_review.csv` as described above, then regenerate `2_ref-log/5_final_included.csv` from it. Don't commit or push; the reviewer decides what goes to GitHub.
+1. Write the values into `2_ref-selected/4_review.csv` as described above, then regenerate `2_ref-selected/5_final_included.csv` from it. Don't commit or push; the reviewer decides what goes to GitHub.
 2. In chat, give one short table of the rows screened: identifier, short title, decision or exclusion reason, stage and confidence. For a batch of more than about 15, table the includes only and give counts by exclusion reason for the rest. Then list the rows worth a second look, one line each on what to check and why: judgement calls between two labels, abstract-only rows where the deciding fact was missing, papers with a strong system but no model, and anything where the WG's rules don't settle the case.
-3. Append any new full-text requests to `2_ref-log/fulltext/fulltextneeded.txt` as described above, and say how many were added and the running total.
+3. Append any new full-text requests to `1_ref-log/fulltext/fulltextneeded.txt` as described above, and say how many were added and the running total.
 4. Say plainly that every row is marked `Claude skill` in `verified_by` and needs a WG member to check it and put their own name there.
 5. When the user corrects a decision, fix the row, and add the correction to this skill as a rule or a new calibration example so later runs follow it. If a correction applies to rows screened earlier, go back and fix those too.

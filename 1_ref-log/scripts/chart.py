@@ -1,7 +1,7 @@
-# Reads the review table at 2_ref-log/4_review.csv (repository-relative).
+﻿# Reads the review table at 2_ref-selected/4_review.csv (repository-relative).
 # Renamed 2026-12-13: was Test1/4_final.csv.
 import csv,json,re,os,collections,sys
-SRC=os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '4_review.csv')
+SRC=os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '2_ref-selected', '4_review.csv')
 rows=list(csv.DictReader(open(SRC,encoding='utf-8-sig')))
 FIELDS=list(rows[0].keys())
 pm=json.load(open('pm.json'))

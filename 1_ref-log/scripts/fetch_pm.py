@@ -1,7 +1,7 @@
-# Reads the review table at 2_ref-log/4_review.csv (repository-relative).
+﻿# Reads the review table at 2_ref-selected/4_review.csv (repository-relative).
 # Renamed 2026-12-13: was Test1/4_final.csv.
 import csv,time,urllib.request,urllib.parse,os
-rows=list(csv.DictReader(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '4_review.csv'),encoding='utf-8-sig')))
+rows=list(csv.DictReader(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '2_ref-selected', '4_review.csv'),encoding='utf-8-sig')))
 ids=[r['identifier'].replace('PMID:','').strip() for r in rows]
 for i in range(0,len(ids),200):
     fn=f'pm/b{i:05d}.xml'

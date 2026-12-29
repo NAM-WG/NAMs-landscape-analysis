@@ -1,11 +1,11 @@
-Full text needed - NAM-WG landscape review
+﻿Full text needed - NAM-WG landscape review
 Generated 2026-12-11 by the nam-landscape-review skill (Claude).
 
 These 80 records could not be settled from the abstract. Each has no PMC open-access
-full text, so a PDF in this folder (2_ref-log/fulltext/) named <PMID>.pdf would let the skill
+full text, so a PDF in this folder (1_ref-log/fulltext/) named <PMID>.pdf would let the skill
 re-screen the row. Current decision and the open question are given for each.
 
-Nothing here is a blocker: every row already carries a decision in 4_review.csv.
+Nothing here is a blocker: every row already carries a decision in ../../2_ref-selected/4_review.csv.
 These are the rows where that decision rests on less than the others.
 
 ==============================================================================

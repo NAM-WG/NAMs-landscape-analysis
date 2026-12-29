@@ -1,9 +1,9 @@
-# HISTORICAL - run once on 2026-11-30 to apply the v0.2 screening criteria.
+﻿# HISTORICAL - run once on 2026-11-30 to apply the v0.2 screening criteria.
 # It refers to the file names in use then:
-#   Test1/1_include.csv      -> now 2_ref-log/1_search_include.csv
-#   Test1/2_excluded.csv     -> now 2_ref-log/2_search_excluded.csv
+#   Test1/1_include.csv      -> now 1_ref-log/1_search_include.csv
+#   Test1/2_excluded.csv     -> now 1_ref-log/2_search_excluded.csv
 #   Test1/3_human_review.csv -> retired; its 5 E10 judgement calls were folded into the review table
-#   Test1/4_final.csv        -> now 2_ref-log/4_review.csv
+#   Test1/4_final.csv        -> now 2_ref-selected/4_review.csv
 # Kept for the record only; do not re-run against the current layout.
 import csv,json,os,collections
 T=os.path.expanduser('~/mnt/NAM-WG/NAMs-landscape-analysis/Test1/')

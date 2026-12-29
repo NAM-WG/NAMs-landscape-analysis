@@ -1,8 +1,8 @@
-# Reads the review table at 2_ref-log/4_review.csv (repository-relative).
+﻿# Reads the review table at 2_ref-selected/4_review.csv (repository-relative).
 # Renamed 2026-12-13: was Test1/4_final.csv.
 import csv,json,re,os,sys,collections
 pm=json.load(open('pm.json'))
-rows=list(csv.DictReader(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '4_review.csv'),encoding='utf-8-sig')))
+rows=list(csv.DictReader(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '2_ref-selected', '4_review.csv'),encoding='utf-8-sig')))
 DESIGN=r'computational fluid dynamic|\bCFD\b|finite[- ]element|COMSOL|multiphysics|ANSYS|lattice Boltzmann|Navier|(simulat\w*|numerical\w*|modell?ed|modell?ing|computed|calculated)[^.]{0,60}\b(flow|shear|fluid dynamic|velocit\w*|pressure|hydrodynamic|oxygen|nutrient|mass transport|perfusion|strain|stretch|temperature|electric field)|\b(flow|shear|velocit\w*|pressure|hydrodynamic|oxygen|nutrient|mass transport|strain)[^.]{0,40}(simulat\w*|numerical|modell?ed|computational model)|digital twins? of (the|an|a|our)? ?(device|chip|MPS|microphysiological|platform|bioreactor|system|organ[- ]on)|(chip|device|bioreactor|platform|microwell|scaffold|channel|network) design|design (of|and) (the |a )?(device|chip|platform|bioreactor|microfluidic)|(simulation|computer|model)[- ](assisted|based|aided|guided) design|in silico design'
 MODELWORD=r'model(l)?(ing|ed|s)?\b|simulat|in silico|computational|numerical|digital twin|mathematical|equation'
 DRUGISH=r'\bdrugs?\b|nanoparticle|nanodrug|compound|penetrat|uptake|tumou?r growth|cell growth|proliferat|pharmacokinetic|\bdose|toxicit|metabolism|clearance|drug response|efficacy|kill|apoptos|signal(l)?ing|gene|protein|binding|receptor|IVIVE|PBPK|QSP|PK/?PD|predict\w*[^.]{0,40}(human|in vivo|clinical|patient)'
