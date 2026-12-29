@@ -31,8 +31,6 @@ screens and the selected set - and carries the stage-by-stage counts.
 | `skills/nam-landscape-review/` | The screening skill: rules, vocabularies and the WG's calibration examples |
 | `Old_protocol/` | Earlier OSF registration-style drafts, kept for history. Superseded by the methods document |
 
-## Where the numbers come from
-
 PubMed/MEDLINE via NCBI E-utilities, run 2026-11-30. 3,034 records under search v0.2;
 seed recall 12/13 (92.3%). Title/abstract screen: 1,417 passed, 1,612 excluded. Full-text
 screen of 1,490 rows: **144 include, 1,346 exclude.** The methods document explains every
