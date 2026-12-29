@@ -21,11 +21,11 @@ screens and the selected set - and carries the stage-by-stage counts.
 |---|---|
 | `2_ref-selected/Literature_Review_Method.docx` | **The methods document.** How the search, screening and selection were done |
 | `2_ref-selected/4_review.csv` | The working review table: 1,490 records, full-text screen and charting |
-| `2_ref-selected/5_final_included.csv` | The 141 selected papers - the evidence set for synthesis |
+| `2_ref-selected/5_final_included.csv` | The 144 selected papers - the evidence set for synthesis |
 | `1_ref-log/` | The search and screening record: query, logs, seed check, stage-1 decisions |
 | `1_ref-log/landscape_data_dictionary.csv` | Field definitions and allowed values for the review table |
-| `1_ref-log/fulltext/fulltext_requests.txt` | 57 records where reading the paper would settle the question; drop `<PMID>.pdf` in this folder |
-| `1_ref-log/wg_scope_questions.txt` | 23 records needing a WG ruling on what the criteria mean |
+| `1_ref-log/fulltext/fulltext_requests.txt` | 27 records where reading the paper would settle the question; drop `<PMID>.pdf` in this folder |
+| `1_ref-log/wg_scope_questions.txt` | 27 records needing a WG ruling on what the criteria mean |
 | `1_ref-log/scripts/` | Retrieval and screening-support scripts |
 | `1_ref-log/archive/` | Superseded files: the 32-column stage-1 exports and a historical one-off script |
 | `skills/nam-landscape-review/` | The screening skill: rules, vocabularies and the WG's calibration examples |
@@ -35,8 +35,8 @@ screens and the selected set - and carries the stage-by-stage counts.
 
 PubMed/MEDLINE via NCBI E-utilities, run 2026-11-30. 3,034 records under search v0.2;
 seed recall 12/13 (92.3%). Title/abstract screen: 1,417 passed, 1,612 excluded. Full-text
-screen of 1,490 rows: **141 include, 1,349 exclude.** The methods document explains every
-step and gives the per-criterion counts and the breakdown of the 141.
+screen of 1,490 rows: **144 include, 1,346 exclude.** The methods document explains every
+step and gives the per-criterion counts and the breakdown of the 144.
 
 ## Reading the review table
 
@@ -55,16 +55,16 @@ means reading it, correcting it if needed, and putting your own name in that col
 ## What still needs people
 
 - **Verify the rows.** Nothing is final until a WG member's name stands in `verified_by`.
-- **Work through `1_ref-log/fulltext/fulltext_requests.txt`** (57 records): drop `<PMID>.pdf`
+- **Work through `1_ref-log/fulltext/fulltext_requests.txt`** (27 records): drop `<PMID>.pdf`
   into that folder and ask the skill to re-screen. These are questions reading the paper
   would answer.
-- **Rule on `1_ref-log/wg_scope_questions.txt`** (23 records): these turn on what the
+- **Rule on `1_ref-log/wg_scope_questions.txt`** (27 records): these turn on what the
   criteria mean, not on what the paper says, so no PDF settles them - in particular whether
   constraint-based and genome-scale metabolic models count under criterion (b), whether a
   model that stays inside the culture displaces an animal experiment, whether protocol
   chapters count as primary studies, and whether the drug-context rule should admit
   nanomaterial and environmental-chemical biokinetics work. Write each ruling into the
-  skill: it usually reaches beyond the one record. **24 of the 141 selected studies sit on
+  skill: it usually reaches beyond the one record. **21 of the 144 selected studies sit on
   one of these two lists.**
 - **Decide the 20 version-limit rows**: charted before the v0.2 version limit was agreed,
   and out of scope under it.
