@@ -40,7 +40,7 @@ Unless the user names specific papers, take the next rows of 4_review.csv in fil
 ## Getting the text (in this order)
 
 1. **PMC open access.** NCBI E-utilities is reachable from the cloud shell. Use efetch `db=pubmed` to get the abstract, MeSH, publication types and PMC id. If there is a PMC id, use efetch `db=pmc` and read the `<body>` paragraphs. `1_ref-log/scripts/fetch_pm.py`, `parse_pm.py` and `fetch_pmc.py` show the pattern. Batch IDs, and sleep 0.4 s between calls. Expect roughly half of recent records to have no open full text.
-2. **PDF in `1_ref-log/fulltext/`.** List that folder at the start of every run and use any `<PMID>.pdf` that matches a row in the batch. Read it with the pdf-reading skill. The folder also holds `fulltextneeded.txt`, the standing request list described below.
+2. **PDF in `1_ref-log/fulltext/`.** List that folder at the start of every run and use any `<PMID>.pdf` that matches a row in the batch. Read it with the pdf-reading skill. The folder also holds `fulltext_requests.txt`, the standing request list described below.
 3. **Abstract only.** Roughly half of recent records have no open full text and no PDF. **Decide them from the abstract.** If the abstract settles inclusion or exclusion, write the decision; don't hold the row back, mark it Unclear, or wait for a PDF. Set `full_text_reviewed` = `N` and say in the report which rows were abstract-only.
 
    The abstract usually is enough to decide when:
@@ -54,9 +54,11 @@ Unless the user names specific papers, take the next rows of 4_review.csv in fil
 
 Always look at the Methods section for the model, and at the cell sources for the species. Abstracts often don't name the model or admit that the cells are rodent, and both decide inclusion. A fast way through a full text is to pull the sentences that match model and species terms rather than reading every paragraph.
 
-## Asking for full text: `1_ref-log/fulltext/fulltextneeded.txt`
+## Asking for full text: `1_ref-log/fulltext/fulltext_requests.txt`
 
-A record with no PMC full text and no PDF is still decided from its abstract, but some of those decisions rest on less than others. Those go on a standing request list at `1_ref-log/fulltext/fulltextneeded.txt`, which the WG works through by dropping PDFs into the same folder.
+A record with no PMC full text and no PDF is still decided from its abstract, but some of those decisions rest on less than others. Those go on a standing request list at `1_ref-log/fulltext/fulltext_requests.txt`, which the WG works through by dropping PDFs into the same folder.
+
+**Two lists, two actions.** `fulltext_requests.txt` is for questions a PDF would settle: whether a model is actually run, whose data it was built on, what the in vivo comparator is, which species the cells came from. A question about what the criteria *mean* - whether a kind of model counts under (b), whether something displaces an animal experiment, whether a context is in scope - goes instead to `1_ref-log/wg_scope_questions.txt`. No PDF settles those; they need a WG ruling, and the ruling usually reaches beyond the one record, so it is written back into this skill as a rule or worked example. Decide which list an entry belongs on by asking what would resolve it: reading the paper, or a decision about the rule.
 
 **Append to this file at the end of every batch. Never regenerate it** - earlier entries belong to rows the WG may still be sourcing. Keep entries in the order they were added, and correct the count in the header when you add some.
 
@@ -80,7 +82,7 @@ PMID 43050779   (2026)
 
 Write the file UTF-8 with CRLF line endings, wrapped to about 96 columns, and keep the header and the closing "How to use this file" instructions so it stands alone for a reader who was not in the session.
 
-When a PDF appears for a listed PMID: re-screen that row from the PDF, update `4_review.csv`, delete the entry from `fulltextneeded.txt`, and say in the report what the decision was before and after. If the PDF still does not settle it, keep the entry and sharpen the `Check:` line rather than removing it.
+When a PDF appears for a listed PMID: re-screen that row from the PDF, update `4_review.csv`, delete the entry from `fulltext_requests.txt`, and say in the report what the decision was before and after. If the PDF still does not settle it, keep the entry and sharpen the `Check:` line rather than removing it.
 
 ## Screening rules
 
@@ -244,6 +246,6 @@ When a new paper resembles one of these, follow the example.
 
 1. Write the values into `2_ref-selected/4_review.csv` as described above, then regenerate `2_ref-selected/5_final_included.csv` from it. Don't commit or push; the reviewer decides what goes to GitHub.
 2. In chat, give one short table of the rows screened: identifier, short title, decision or exclusion reason, stage and confidence. For a batch of more than about 15, table the includes only and give counts by exclusion reason for the rest. Then list the rows worth a second look, one line each on what to check and why: judgement calls between two labels, abstract-only rows where the deciding fact was missing, papers with a strong system but no model, and anything where the WG's rules don't settle the case.
-3. Append any new full-text requests to `1_ref-log/fulltext/fulltextneeded.txt` as described above, and say how many were added and the running total.
+3. Append any new full-text requests to `1_ref-log/fulltext/fulltext_requests.txt`, and any new criteria questions to `1_ref-log/wg_scope_questions.txt`, as described above. Say how many were added to each and the running totals.
 4. Say plainly that every row is marked `Claude skill` in `verified_by` and needs a WG member to check it and put their own name there.
 5. When the user corrects a decision, fix the row, and add the correction to this skill as a rule or a new calibration example so later runs follow it. If a correction applies to rows screened earlier, go back and fix those too.

@@ -1,0 +1,223 @@
+﻿Scope questions for the Working Group - NAM-WG landscape review
+Split out of fulltext/fulltextneeded.txt on 2026-12-29. Entries are unchanged.
+
+These 23 records turn on what the eligibility criteria mean, not on what the paper
+says. Supplying a PDF will not settle them; each needs a Working Group decision on
+the rule, and that decision will usually apply to other records too.
+
+Recurring themes: whether constraint-based or genome-scale metabolic models count
+under criterion (b); whether a model that stays inside the culture displaces an
+animal experiment under the 3Rs route; whether protocol chapters count as primary
+studies; and whether the drug-context rule should admit nanomaterial and
+environmental-chemical biokinetics work.
+
+Every row already carries a decision in ../2_ref-selected/4_review.csv, so nothing
+here blocks the count. Of the 23, 9 are currently Include and 14 currently Exclude, so a
+ruling can move records in either direction.
+==============================================================================
+
+PMID 40184994   (2025)
+  Title:    Functional assessment of immortalized human brain microvascular endothelial cells with
+            different passage numbers: A case study for a prospective proposal on variability
+            management of in vitro blood-brain barrier models.
+  Current:  Include   [verified_by: Claude skill]
+  Check:    Screened Include (Retrospective) because the abstract reports an in vitro-in vivo
+            correlation curve for transwell and spheroidal BBB models, which counts as the model under
+            the WG's IVIVC rule. Confirm what the in vivo comparator is (species, and whether it is
+            measured brain permeability or a literature Kp), since the whole decision rests on it.
+
+PMID 39875420   (2025)
+  Title:    Merging metabolic modeling and imaging for screening therapeutic targets in colorectal
+            cancer.
+  Current:  Exclude / In vitro only   [verified_by: Claude skill]
+  Check:    Screened Exclude because a genome-scale metabolic model built from transcriptomics sits
+            close to the omics analyses that do not count as the model, and the output is a target
+            list rather than a human quantity. A WG judgement is wanted on whether constraint-based
+            metabolic models count under criterion (b).
+
+PMID 39833212   (2025)
+  Title:    Proximal tubule-on-chip as a model for predicting cation transport and drug transporter
+            dynamics.
+  Current:  Exclude / In vitro only   [verified_by: Claude skill]
+  Check:    Screened Exclude / In vitro only. The title promises prediction of transporter dynamics.
+            Check whether transporter kinetics are fitted and carried to renal clearance or a DDI
+            prediction, which would make it an Include on the endpoint route.
+
+------------------------------------------------------------------------------
+Appended 2026-12-13 by the nam-landscape-review skill (Claude): 53 further records
+from the screen of rows 401-1490. Several are scope judgement calls rather than
+missing full text; the Check line says which.
+------------------------------------------------------------------------------
+
+PMID 38599444   (2024)
+  Title:    Validation of a Caco-2 microfluidic Chip model for predicting intestinal absorption
+            of BCS Class I-IV drugs.
+  Current:  Include / Retrospective   [verified_by: Claude skill]
+  Check:    Drafted Include. Confirm the microfluidic chip arm is treated as a complex in vitro
+            system by the WG: the chip carries a Caco-2 monolayer, and plain Caco-2 2D culture
+            does not qualify on criterion (a). The IVIVC against human fraction absorbed is not
+            in doubt.
+
+PMID 38393602   (2024)
+  Title:    Real-Time Cell Cycle Imaging in a 3D Cell Culture Model of Melanoma, Quantitative
+            Analysis, Optical Clearing, and Mathematical Modeling.
+  Current:  Exclude / Review/Perspective   [verified_by: Claude skill]
+  Check:    Drafted Exclude / Review-Perspective as a Methods in Molecular Biology protocol
+            chapter. If the WG counts protocol chapters as primary studies, FUCCI melanoma
+            spheroids plus growth and invasion modelling would be an Include on the 3Rs route.
+
+PMID 38193113   (2024)
+  Title:    Liver-tumor mimics as a potential translational framework for planning and testing
+            irreversible electroporation with multiple electrodes.
+  Current:  Include / Exploratory   [verified_by: Claude skill]
+  Check:    Drafted Include on the 3Rs route. Decide whether a finite-element electric-field
+            model used to plan irreversible electroporation in a liver-tumour hydrogel counts as
+            a tissue-response model or as device physics (Design of MPS model (CFD)).
+
+PMID 38004368   (2023)
+  Title:    Mathematical Modeling of Non-Small-Cell Lung Cancer Biology through the Experimental
+            Data on Cell Composition and Growth of Patient-Derived Organoids.
+  Current:  Include / Exploratory   [verified_by: Claude skill]
+  Check:    Drafted Include on the 3Rs route. Decide whether predicting the cellular composition
+            of patient-derived lung tumour organoids over time counts as displacing an animal
+            experiment; it is less direct than the organoid growth and therapy-response
+            examples, and no drug is tested.
+
+PMID 37013646   (2023)
+  Title:    Platform combining statistical modeling and patient-derived organoids to facilitate
+            personalized treatment of colorectal carcinoma.
+  Current:  Include / Discovery   [verified_by: Claude skill]
+  Check:    Drafted Include on the 3Rs route. Decide whether the TGMO second-order regression
+            and adaptive lasso over organoid viability readouts counts as a model under
+            criterion (b), or falls with the synergy-score and curve-fitting exclusions.
+
+PMID 37025386   (2023)
+  Title:    The three-dimensionality of the hiPSC-CM spheroid contributes to the variability of
+            the field potential.
+  Current:  Exclude / In vitro only   [verified_by: Claude skill]
+  Check:    Drafted Exclude / In vitro only. Confirm whether the hiPSC-CM field-potential
+            simulations use in vitro recordings generated for this paper, and whether the WG
+            counts a model of the measurement itself as translational; the drug IC50 matching
+            makes it a near-miss.
+
+PMID 35736460   (2022)
+  Title:    A Quantitative Systems Pharmacology Platform Reveals NAFLD Pathophysiological States
+            and Targeting Strategies.
+  Current:  Exclude / In vitro only   [verified_by: Claude skill]
+  Check:    Drafted Exclude / In vitro only. Decide whether the QSP platform counts under
+            criterion (b): its gene signatures and LINCS screening come from patient
+            transcriptomics, and the liver microphysiology system tests the predictions rather
+            than parameterising the model. A WG view is wanted, since the paper presents itself
+            as QSP.
+
+PMID 34634388   (2021)
+  Title:    A Bayesian approach to estimate the diffusion coefficient of Rhodamine 6G in breast
+            cancer spheroids.
+  Current:  Exclude / In vitro only   [verified_by: Claude skill]
+  Check:    Drafted Exclude / In vitro only. The Bayesian model estimates a diffusion
+            coefficient in human tumour spheroids, which is a within-system parameter; decide
+            whether it is close enough to the drug-penetration Includes to pass the 3Rs route.
+
+PMID 33436582   (2021)
+  Title:    A logical network-based drug-screening platform for Alzheimer's disease representing
+            pathological features of human brain organoids.
+  Current:  Exclude / In vitro only   [verified_by: Claude skill]
+  Check:    Drafted Exclude / In vitro only. Decide whether the logical AD signalling-network
+            model counts under criterion (b): it is mechanistic, but the cerebral organoid high-
+            content screen appears to test its predictions rather than parameterise it. This is
+            the same question as the NAFLD QSP row.
+
+PMID 31494805   (2019)
+  Title:    A physiologically-motivated model of cystic fibrosis liquid and solute transport
+            dynamics across primary human nasal epithelia.
+  Current:  Include / Exploratory   [verified_by: Claude skill]
+  Check:    Drafted Include. Decide whether a quantitative systems pharmacology model whose
+            outputs are epithelial permeabilities, with no human exposure or dose prediction,
+            passes criterion (c) as a model of human airway physiology.
+
+PMID 31086185   (2019)
+  Title:    Experimental and computational analyses reveal that environmental restrictions shape
+            HIV-1 spread in 3D cultures.
+  Current:  Include / Exploratory   [verified_by: Claude skill]
+  Check:    Drafted Include on the 3Rs route. Decide whether quantifying HIV-1 spread parameters
+            inside a 3D culture displaces a humanised mouse experiment, or whether this is a
+            within-system mechanism study.
+
+PMID 29864516   (2018)
+  Title:    3D breast cancer microtissue reveals the role of tumor microenvironment on the
+            transport and efficacy of free-doxorubicin in vitro.
+  Current:  Exclude / In vitro only   [verified_by: Claude skill]
+  Check:    Drafted Exclude / In vitro only. Decide whether measuring doxorubicin diffusion
+            coefficients in 3D microtissues is close enough to the drug-penetration Includes to
+            qualify.
+
+PMID 28134617   (2017)
+  Title:    Modeling susceptibility to drug-induced long QT with a panel of subject-specific
+            induced pluripotent stem cells.
+  Current:  Exclude / In vitro only   [verified_by: Claude skill]
+  Check:    Drafted Exclude / In vitro only. Decide whether an in vitro to in vivo correlation
+            of individual sotalol responses, without a translating model, should count for the
+            WG.
+
+PMID 27070809   (2016)
+  Title:    Design and demonstration of a pumpless 14 compartment microphysiological system.
+  Current:  Exclude / Design of MPS model (CFD)   [verified_by: Claude skill]
+  Check:    Drafted Exclude / Design of MPS model (CFD), while PMID 28267162 (multi-functional
+            scaling) was drafted Include. Both design multi-MPS platforms from PK models; the WG
+            may want them treated the same way.
+
+PMID 27160885   (2016)
+  Title:    Transport and Toxicity of Silver Nanoparticles in HepaRG Cell Spheroids.
+  Current:  Exclude / NOT drug   [verified_by: Claude skill]
+  Check:    Drafted Exclude / NOT drug. Confirm that silver nanoparticle toxicity is out of
+            scope even though the paper models nanoparticle diffusion in a liver spheroid.
+
+PMID 26333066   (2016)
+  Title:    Numerical investigation of dynamic microorgan devices as drug screening platforms.
+            Part II: Microscale modeling approach and validation.
+  Current:  Exclude / Design of MPS model (CFD)   [verified_by: Claude skill]
+  Check:    Drafted Exclude / Design of MPS model (CFD). Decide whether modelling drug
+            biotransformation inside a liver-on-chip, rather than human exposure, counts as
+            device characterisation.
+
+PMID 26116549   (2015)
+  Title:    Translocation of gold nanoparticles across the lung epithelial tissue barrier:
+            Combining in vitro and in silico methods to substitute in vivo experiments.
+  Current:  Exclude / NOT drug   [verified_by: Claude skill]
+  Check:    Drafted Exclude / NOT drug. This is methodologically the closest match to the review
+            (air-liquid interface translocation feeding a PBPK model, explicitly to replace
+            animal studies) but the test article is a gold nanoparticle. The WG may want a rule
+            for inhaled nanomaterial biokinetics.
+
+PMID 25174457   (2014)
+  Title:    Combinative in vitro studies and computational model to predict 3D cell migration
+            response to drug insult.
+  Current:  Include / Exploratory   [verified_by: Claude skill]
+  Check:    Drafted Include. Decide whether a mechanistic migration model fitted to a 3D
+            culture, with no in vivo or human endpoint, is in scope alongside the other
+            mechanism-only Includes.
+
+PMID 24055949   (2013)
+  Title:    Electronic "expression" of the inward rectifier in cardiocytes derived from human-
+            induced pluripotent stem cells.
+  Current:  Include / Exploratory   [verified_by: Claude skill]
+  Check:    Drafted Include. Confirm the WG counts dynamic clamp, where a modelled current is
+            injected into the cells rather than fitted to data, as a quantitative model.
+
+PMID 21723928   (2011)
+  Title:    Kinetic modelling of in vitro cell-based assays to characterize non-specific
+            bindings and ADME processes in a static and a perfused fluidic system.
+  Current:  Exclude / NOT drug   [verified_by: Claude skill]
+  Check:    Drafted Exclude / NOT drug. Another biokinetics-plus-model paper on an environmental
+            chemical (benzo[a]pyrene) in a perfused Caco-2 and HepG2 system; relevant to the WG
+            methodologically if the drug-context rule is relaxed.
+
+==============================================================================
+
+How to use this file:
+  1. Take the question to a WG meeting; record the ruling.
+  2. Write the ruling into skills/nam-landscape-review/SKILL.md as a rule or a
+     worked example, so later screening follows it.
+  3. Re-screen any affected rows - the ruling usually reaches beyond the one record
+     listed here.
+  4. Remove the entry once the rule is written down.

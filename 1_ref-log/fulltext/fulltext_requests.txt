@@ -1,13 +1,16 @@
-﻿Full text needed - NAM-WG landscape review
-Generated 2026-12-11 by the nam-landscape-review skill (Claude).
+﻿Full text wanted - NAM-WG landscape review
+Split out of fulltextneeded.txt on 2026-12-29. Entries are unchanged.
 
-These 80 records could not be settled from the abstract. Each has no PMC open-access
-full text, so a PDF in this folder (1_ref-log/fulltext/) named <PMID>.pdf would let the skill
-re-screen the row. Current decision and the open question are given for each.
+These 57 records have an open question that reading the paper would settle: whether a
+model is actually run, whose data it was built on, what the in vivo comparator is,
+which species the cells came from. Drop a PDF in this folder to resolve one.
 
-Nothing here is a blocker: every row already carries a decision in ../../2_ref-selected/4_review.csv.
-These are the rows where that decision rests on less than the others.
+Questions that instead need the Working Group to rule on what the criteria mean are
+not here - they are in ../wg_scope_questions.txt, and no PDF will settle them.
 
+Nothing here is a blocker: every row already carries a decision in
+../../2_ref-selected/4_review.csv. These are the rows where that decision rests on
+less than the others. Of the 57, 15 are currently Include and 42 currently Exclude.
 ==============================================================================
 
 PMID 42115711   (2026)
@@ -166,16 +169,6 @@ PMID 40153244   (2025)
             the hiPSC-CM recordings and that the tested concentrations are tied to clinical exposures;
             if the model stays inside the culture it becomes Exclude / In vitro model only.
 
-PMID 40184994   (2025)
-  Title:    Functional assessment of immortalized human brain microvascular endothelial cells with
-            different passage numbers: A case study for a prospective proposal on variability
-            management of in vitro blood-brain barrier models.
-  Current:  Include   [verified_by: Claude skill]
-  Check:    Screened Include (Retrospective) because the abstract reports an in vitro-in vivo
-            correlation curve for transwell and spheroidal BBB models, which counts as the model under
-            the WG's IVIVC rule. Confirm what the in vivo comparator is (species, and whether it is
-            measured brain permeability or a literature Kp), since the whole decision rests on it.
-
 PMID 42826757   (2026)
   Title:    In silico modeling of radiobiological effects using tumor spheroids.
   Current:  Include   [verified_by: Claude skill]
@@ -211,29 +204,6 @@ PMID 41247036   (2025)
             measured without a human comparator. Confirm whether this one regresses Papp against
             human fraction absorbed or runs a PK model; either would restore the Include.
 
-PMID 39875420   (2025)
-  Title:    Merging metabolic modeling and imaging for screening therapeutic targets in colorectal
-            cancer.
-  Current:  Exclude / In vitro only   [verified_by: Claude skill]
-  Check:    Screened Exclude because a genome-scale metabolic model built from transcriptomics sits
-            close to the omics analyses that do not count as the model, and the output is a target
-            list rather than a human quantity. A WG judgement is wanted on whether constraint-based
-            metabolic models count under criterion (b).
-
-PMID 39833212   (2025)
-  Title:    Proximal tubule-on-chip as a model for predicting cation transport and drug transporter
-            dynamics.
-  Current:  Exclude / In vitro only   [verified_by: Claude skill]
-  Check:    Screened Exclude / In vitro only. The title promises prediction of transporter dynamics.
-            Check whether transporter kinetics are fitted and carried to renal clearance or a DDI
-            prediction, which would make it an Include on the endpoint route.
-
-------------------------------------------------------------------------------
-Appended 2026-12-13 by the nam-landscape-review skill (Claude): 53 further records
-from the screen of rows 401-1490. Several are scope judgement calls rather than
-missing full text; the Check line says which.
-------------------------------------------------------------------------------
-
 PMID 39089107   (2024)
   Title:    Modelling glioblastoma resistance to temozolomide. A mathematical model to simulate
             cellular adaptation in vitro.
@@ -260,15 +230,6 @@ PMID 38722104   (2024)
             whether any tumour or in vivo penetration endpoint is predicted; that would make it
             an Include like the COMSOL paclitaxel-microtissue row.
 
-PMID 38599444   (2024)
-  Title:    Validation of a Caco-2 microfluidic Chip model for predicting intestinal absorption
-            of BCS Class I-IV drugs.
-  Current:  Include / Retrospective   [verified_by: Claude skill]
-  Check:    Drafted Include. Confirm the microfluidic chip arm is treated as a complex in vitro
-            system by the WG: the chip carries a Caco-2 monolayer, and plain Caco-2 2D culture
-            does not qualify on criterion (a). The IVIVC against human fraction absorbed is not
-            in doubt.
-
 PMID 38517920   (2024)
   Title:    In silico agent-based modeling approach to characterize multiple in vitro
             tuberculosis infection models.
@@ -278,31 +239,6 @@ PMID 38517920   (2024)
             and spheroid culture. Confirm whether the in vitro data were generated for this
             paper; if so, the row becomes Include on the 3Rs route, since granuloma-type
             infection is otherwise studied in mice or macaques.
-
-PMID 38393602   (2024)
-  Title:    Real-Time Cell Cycle Imaging in a 3D Cell Culture Model of Melanoma, Quantitative
-            Analysis, Optical Clearing, and Mathematical Modeling.
-  Current:  Exclude / Review/Perspective   [verified_by: Claude skill]
-  Check:    Drafted Exclude / Review-Perspective as a Methods in Molecular Biology protocol
-            chapter. If the WG counts protocol chapters as primary studies, FUCCI melanoma
-            spheroids plus growth and invasion modelling would be an Include on the 3Rs route.
-
-PMID 38193113   (2024)
-  Title:    Liver-tumor mimics as a potential translational framework for planning and testing
-            irreversible electroporation with multiple electrodes.
-  Current:  Include / Exploratory   [verified_by: Claude skill]
-  Check:    Drafted Include on the 3Rs route. Decide whether a finite-element electric-field
-            model used to plan irreversible electroporation in a liver-tumour hydrogel counts as
-            a tissue-response model or as device physics (Design of MPS model (CFD)).
-
-PMID 38004368   (2023)
-  Title:    Mathematical Modeling of Non-Small-Cell Lung Cancer Biology through the Experimental
-            Data on Cell Composition and Growth of Patient-Derived Organoids.
-  Current:  Include / Exploratory   [verified_by: Claude skill]
-  Check:    Drafted Include on the 3Rs route. Decide whether predicting the cellular composition
-            of patient-derived lung tumour organoids over time counts as displacing an animal
-            experiment; it is less direct than the organoid growth and therapy-response
-            examples, and no drug is tested.
 
 PMID 37661062   (2023)
   Title:    Verification of the seizure liability of compounds based on their in vitro
@@ -314,23 +250,6 @@ PMID 37661062   (2023)
             cortical neurons, carries the extrapolation, and that comparing in vitro effect
             concentrations with rat cerebrospinal-fluid exposures satisfies the endpoint route;
             a rodent-led version would be Exclude / Not human-relevant system.
-
-PMID 37013646   (2023)
-  Title:    Platform combining statistical modeling and patient-derived organoids to facilitate
-            personalized treatment of colorectal carcinoma.
-  Current:  Include / Discovery   [verified_by: Claude skill]
-  Check:    Drafted Include on the 3Rs route. Decide whether the TGMO second-order regression
-            and adaptive lasso over organoid viability readouts counts as a model under
-            criterion (b), or falls with the synergy-score and curve-fitting exclusions.
-
-PMID 37025386   (2023)
-  Title:    The three-dimensionality of the hiPSC-CM spheroid contributes to the variability of
-            the field potential.
-  Current:  Exclude / In vitro only   [verified_by: Claude skill]
-  Check:    Drafted Exclude / In vitro only. Confirm whether the hiPSC-CM field-potential
-            simulations use in vitro recordings generated for this paper, and whether the WG
-            counts a model of the measurement itself as translational; the drug IC50 matching
-            makes it a near-miss.
 
 PMID 35833849   (2022)
   Title:    Application of a gut-liver-on-a-chip device and mechanistic modelling to the
@@ -364,16 +283,6 @@ PMID 36106787   (2022)
   Current:  Exclude / Review/Perspective   [verified_by: Claude skill]
   Check:    No abstract in PubMed. Confirm the article type; it is drafted as Exclude / Review-
             Perspective on the basis of its title and keywords alone.
-
-PMID 35736460   (2022)
-  Title:    A Quantitative Systems Pharmacology Platform Reveals NAFLD Pathophysiological States
-            and Targeting Strategies.
-  Current:  Exclude / In vitro only   [verified_by: Claude skill]
-  Check:    Drafted Exclude / In vitro only. Decide whether the QSP platform counts under
-            criterion (b): its gene signatures and LINCS screening come from patient
-            transcriptomics, and the liver microphysiology system tests the predictions rather
-            than parameterising the model. A WG view is wanted, since the paper presents itself
-            as QSP.
 
 PMID 35211015   (2022)
   Title:    Tissue Pharmacokinetic Properties and Bystander Potential of Hypoxia-Activated
@@ -414,14 +323,6 @@ PMID 34462909   (2021)
             mimics 14 days of repeated dosing, so criterion (a) rests on whether the system is a
             complex one such as hepatocyte spheroids rather than a monolayer.
 
-PMID 34634388   (2021)
-  Title:    A Bayesian approach to estimate the diffusion coefficient of Rhodamine 6G in breast
-            cancer spheroids.
-  Current:  Exclude / In vitro only   [verified_by: Claude skill]
-  Check:    Drafted Exclude / In vitro only. The Bayesian model estimates a diffusion
-            coefficient in human tumour spheroids, which is a within-system parameter; decide
-            whether it is close enough to the drug-penetration Includes to pass the 3Rs route.
-
 PMID 34009624   (2021)
   Title:    Analysis of Non-linear Pharmacokinetics of P-Glycoprotein Substrates in a
             Microfluidic Device Using a Mathematical Model that Includes an Unstirred Water
@@ -430,15 +331,6 @@ PMID 34009624   (2021)
   Check:    Drafted Exclude / In vitro only. Check whether the unstirred-water-layer kinetic
             model is used to correct permeability towards human absorption predictions, which
             would make it an Include, or only to interpret the assay.
-
-PMID 33436582   (2021)
-  Title:    A logical network-based drug-screening platform for Alzheimer's disease representing
-            pathological features of human brain organoids.
-  Current:  Exclude / In vitro only   [verified_by: Claude skill]
-  Check:    Drafted Exclude / In vitro only. Decide whether the logical AD signalling-network
-            model counts under criterion (b): it is mechanistic, but the cerebral organoid high-
-            content screen appears to test its predictions rather than parameterise it. This is
-            the same question as the NAFLD QSP row.
 
 PMID 33126775   (2020)
   Title:    Optimized Combination of HDACI and TKI Efficiently Inhibits Metabolic Activity in
@@ -482,14 +374,6 @@ PMID 31310602   (2019)
             measurements used to constrain the in silico organoid library were generated by the
             authors; own data would make this an Include on the 3Rs route.
 
-PMID 31494805   (2019)
-  Title:    A physiologically-motivated model of cystic fibrosis liquid and solute transport
-            dynamics across primary human nasal epithelia.
-  Current:  Include / Exploratory   [verified_by: Claude skill]
-  Check:    Drafted Include. Decide whether a quantitative systems pharmacology model whose
-            outputs are epithelial permeabilities, with no human exposure or dose prediction,
-            passes criterion (c) as a model of human airway physiology.
-
 PMID 31270362   (2019)
   Title:    On the potential of in vitro organ-chip models to define temporal pharmacokinetic-
             pharmacodynamic relationships.
@@ -498,14 +382,6 @@ PMID 31270362   (2019)
             that was excluded because its "PK-PD" was only a temporal association: confirm these
             are different studies and that this one's mathematical model is genuine, so the two
             rows are treated consistently.
-
-PMID 31086185   (2019)
-  Title:    Experimental and computational analyses reveal that environmental restrictions shape
-            HIV-1 spread in 3D cultures.
-  Current:  Include / Exploratory   [verified_by: Claude skill]
-  Check:    Drafted Include on the 3Rs route. Decide whether quantifying HIV-1 spread parameters
-            inside a 3D culture displaces a humanised mouse experiment, or whether this is a
-            within-system mechanism study.
 
 PMID 30441741   (2018)
   Title:    Mathematical Modeling of Bacteria-Enabled Drug Delivery System Penetration into
@@ -530,14 +406,6 @@ PMID 29997516   (2018)
   Check:    Drafted Include. Confirm whether the calcium transient dataset used to tune the
             Paci2018 model was generated for this work or taken from earlier publications;
             published-only data would make it Exclude / No in vitro input.
-
-PMID 29864516   (2018)
-  Title:    3D breast cancer microtissue reveals the role of tumor microenvironment on the
-            transport and efficacy of free-doxorubicin in vitro.
-  Current:  Exclude / In vitro only   [verified_by: Claude skill]
-  Check:    Drafted Exclude / In vitro only. Decide whether measuring doxorubicin diffusion
-            coefficients in 3D microtissues is close enough to the drug-penetration Includes to
-            qualify.
 
 PMID 29540740   (2018)
   Title:    Interconnected Microphysiological Systems for Quantitative Biology and Pharmacology
@@ -584,27 +452,6 @@ PMID 28267162   (2017)
   Check:    Drafted Include. Confirm the WG wants multi-MPS scaling and design papers in scope
             when the design objective is human drug exposure.
 
-PMID 28134617   (2017)
-  Title:    Modeling susceptibility to drug-induced long QT with a panel of subject-specific
-            induced pluripotent stem cells.
-  Current:  Exclude / In vitro only   [verified_by: Claude skill]
-  Check:    Drafted Exclude / In vitro only. Decide whether an in vitro to in vivo correlation
-            of individual sotalol responses, without a translating model, should count for the
-            WG.
-
-PMID 27070809   (2016)
-  Title:    Design and demonstration of a pumpless 14 compartment microphysiological system.
-  Current:  Exclude / Design of MPS model (CFD)   [verified_by: Claude skill]
-  Check:    Drafted Exclude / Design of MPS model (CFD), while PMID 28267162 (multi-functional
-            scaling) was drafted Include. Both design multi-MPS platforms from PK models; the WG
-            may want them treated the same way.
-
-PMID 27160885   (2016)
-  Title:    Transport and Toxicity of Silver Nanoparticles in HepaRG Cell Spheroids.
-  Current:  Exclude / NOT drug   [verified_by: Claude skill]
-  Check:    Drafted Exclude / NOT drug. Confirm that silver nanoparticle toxicity is out of
-            scope even though the paper models nanoparticle diffusion in a liver spheroid.
-
 PMID 27045770   (2016)
   Title:    Diffusion and Uptake of Tobacco Mosaic Virus as Therapeutic Carrier in Tumor Tissue:
             Effect of Nanoparticle Aspect Ratio.
@@ -620,23 +467,6 @@ PMID 26719526   (2016)
             intraperitoneal versus intravenous delivery takes no parameters from cultured
             spheroids.
 
-PMID 26333066   (2016)
-  Title:    Numerical investigation of dynamic microorgan devices as drug screening platforms.
-            Part II: Microscale modeling approach and validation.
-  Current:  Exclude / Design of MPS model (CFD)   [verified_by: Claude skill]
-  Check:    Drafted Exclude / Design of MPS model (CFD). Decide whether modelling drug
-            biotransformation inside a liver-on-chip, rather than human exposure, counts as
-            device characterisation.
-
-PMID 26116549   (2015)
-  Title:    Translocation of gold nanoparticles across the lung epithelial tissue barrier:
-            Combining in vitro and in silico methods to substitute in vivo experiments.
-  Current:  Exclude / NOT drug   [verified_by: Claude skill]
-  Check:    Drafted Exclude / NOT drug. This is methodologically the closest match to the review
-            (air-liquid interface translocation feeding a PBPK model, explicitly to replace
-            animal studies) but the test article is a gold nanoparticle. The WG may want a rule
-            for inhaled nanomaterial biokinetics.
-
 PMID 26274375   (2015)
   Title:    An Organotypic High Throughput System for Characterization of Drug Sensitivity of
             Primary Multiple Myeloma Cells.
@@ -645,36 +475,14 @@ PMID 26274375   (2015)
             model and regimen simulation are part of this paper rather than a companion
             publication.
 
-PMID 25174457   (2014)
-  Title:    Combinative in vitro studies and computational model to predict 3D cell migration
-            response to drug insult.
-  Current:  Include / Exploratory   [verified_by: Claude skill]
-  Check:    Drafted Include. Decide whether a mechanistic migration model fitted to a 3D
-            culture, with no in vivo or human endpoint, is in scope alongside the other
-            mechanism-only Includes.
-
-PMID 24055949   (2013)
-  Title:    Electronic "expression" of the inward rectifier in cardiocytes derived from human-
-            induced pluripotent stem cells.
-  Current:  Include / Exploratory   [verified_by: Claude skill]
-  Check:    Drafted Include. Confirm the WG counts dynamic clamp, where a modelled current is
-            injected into the cells rather than fitted to data, as a quantitative model.
-
-PMID 21723928   (2011)
-  Title:    Kinetic modelling of in vitro cell-based assays to characterize non-specific
-            bindings and ADME processes in a static and a perfused fluidic system.
-  Current:  Exclude / NOT drug   [verified_by: Claude skill]
-  Check:    Drafted Exclude / NOT drug. Another biokinetics-plus-model paper on an environmental
-            chemical (benzo[a]pyrene) in a perfused Caco-2 and HepG2 system; relevant to the WG
-            methodologically if the drug-context rule is relaxed.
-
 ==============================================================================
 
 How to use this file:
   1. Save each PDF in this folder as <PMID>.pdf (e.g. 43006914.pdf).
   2. Tell the skill which PMIDs now have PDFs, or just say "re-screen the
-     fulltextneeded list"; it reads this folder before deciding.
+     fulltext requests"; it reads this folder before deciding.
   3. The skill re-screens those rows and reports what changed.
+  4. Remove the entry once the question is settled.
 
 Records whose full text is already open in PMC are not listed: the skill reads
 those directly and needs nothing from you.

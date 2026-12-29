@@ -11,7 +11,7 @@ system, and (c) a result that reaches beyond the system alone: either a human or
 quantity (clearance, plasma profile, tissue exposure, clinical outcome) or an animal
 experiment displaced (3Rs).
 
-**Start with `2_ref-selected/NAM_WG_review_methods.docx`.** It documents the whole method
+**Start with `2_ref-selected/Literature_Review_Method.docx`.** It documents the whole method
 step by step - eligibility, the search string, how the screening skill was built, both
 screens and the selected set - and carries the stage-by-stage counts.
 
@@ -19,12 +19,13 @@ screens and the selected set - and carries the stage-by-stage counts.
 
 | Path | What is in it |
 |---|---|
-| `2_ref-selected/NAM_WG_review_methods.docx` | **The methods document.** How the search, screening and selection were done |
+| `2_ref-selected/Literature_Review_Method.docx` | **The methods document.** How the search, screening and selection were done |
 | `2_ref-selected/4_review.csv` | The working review table: 1,490 records, full-text screen and charting |
 | `2_ref-selected/5_final_included.csv` | The 141 selected papers - the evidence set for synthesis |
 | `1_ref-log/` | The search and screening record: query, logs, seed check, stage-1 decisions |
 | `1_ref-log/landscape_data_dictionary.csv` | Field definitions and allowed values for the review table |
-| `1_ref-log/fulltext/` | `fulltextneeded.txt`, the standing PDF request list (80 entries) |
+| `1_ref-log/fulltext/fulltext_requests.txt` | 57 records where reading the paper would settle the question; drop `<PMID>.pdf` in this folder |
+| `1_ref-log/wg_scope_questions.txt` | 23 records needing a WG ruling on what the criteria mean |
 | `1_ref-log/scripts/` | Retrieval and screening-support scripts |
 | `1_ref-log/archive/` | Superseded files: the 32-column stage-1 exports and a historical one-off script |
 | `skills/nam-landscape-review/` | The screening skill: rules, vocabularies and the WG's calibration examples |
@@ -54,12 +55,17 @@ means reading it, correcting it if needed, and putting your own name in that col
 ## What still needs people
 
 - **Verify the rows.** Nothing is final until a WG member's name stands in `verified_by`.
-- **Work through `1_ref-log/fulltext/fulltextneeded.txt`** (80 entries): drop `<PMID>.pdf`
-  into that folder and ask the skill to re-screen. Some entries are scope questions for the
-  WG rather than missing text - in particular whether inhaled-nanomaterial biokinetics
-  studies that combine an air-liquid interface system with a PBPK model should stay out as
-  `NOT drug`, and whether multi-MPS design papers whose scaling objective is human exposure
-  are in.
+- **Work through `1_ref-log/fulltext/fulltext_requests.txt`** (57 records): drop `<PMID>.pdf`
+  into that folder and ask the skill to re-screen. These are questions reading the paper
+  would answer.
+- **Rule on `1_ref-log/wg_scope_questions.txt`** (23 records): these turn on what the
+  criteria mean, not on what the paper says, so no PDF settles them - in particular whether
+  constraint-based and genome-scale metabolic models count under criterion (b), whether a
+  model that stays inside the culture displaces an animal experiment, whether protocol
+  chapters count as primary studies, and whether the drug-context rule should admit
+  nanomaterial and environmental-chemical biokinetics work. Write each ruling into the
+  skill: it usually reaches beyond the one record. **24 of the 141 selected studies sit on
+  one of these two lists.**
 - **Decide the 20 version-limit rows**: charted before the v0.2 version limit was agreed,
   and out of scope under it.
 - **Revisit seed NAMWG-0023** (PMID 33385970), a mouse xenograft study the search misses
