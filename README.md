@@ -51,35 +51,3 @@ it. `Claude skill` means the row was drafted by the skill and still needs a pers
 carries a decision so the table is complete, not because the decision is settled.
 **1,476 of the 1,490 rows currently say `Claude skill`; 14 say `Krina`.** Verifying a row
 means reading it, correcting it if needed, and putting your own name in that column.
-
-## What still needs people
-
-- **Verify the rows.** Nothing is final until a WG member's name stands in `verified_by`.
-- **Work through `1_ref-log/fulltext/fulltext_requests.txt`** (27 records): drop `<PMID>.pdf`
-  into that folder and ask the skill to re-screen. These are questions reading the paper
-  would answer.
-- **Rule on `1_ref-log/wg_scope_questions.txt`** (27 records): these turn on what the
-  criteria mean, not on what the paper says, so no PDF settles them - in particular whether
-  constraint-based and genome-scale metabolic models count under criterion (b), whether a
-  model that stays inside the culture displaces an animal experiment, whether protocol
-  chapters count as primary studies, and whether the drug-context rule should admit
-  nanomaterial and environmental-chemical biokinetics work. Write each ruling into the
-  skill: it usually reaches beyond the one record. **21 of the 144 selected studies sit on
-  one of these two lists.**
-- **Decide the 20 version-limit rows**: charted before the v0.2 version limit was agreed,
-  and out of scope under it.
-- **Revisit seed NAMWG-0023** (PMID 33385970), a mouse xenograft study the search misses
-  and that may not belong in the seed set.
-- **Deduplicate against Europe PMC and Lens.org**, and add the WG-nominated seeds to
-  re-check recall.
-- **Synthesis** has not started.
-
-## Working on it
-
-- Charting more rows, or re-screening after a PDF arrives: use the `nam-landscape-review`
-  skill, which knows the paths, the vocabularies and the WG's calibration examples.
-- After any decision change, regenerate `5_final_included.csv` from `4_review.csv` - it is
-  a derived file and is never edited by hand.
-- CSVs are UTF-8 with CRLF line endings; keep the column order.
-- Record IDs run from NAMWG-0024 upward in retrieval order; retrieved seeds and background
-  references keep their existing IDs.
